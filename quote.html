@@ -356,6 +356,18 @@
     if(current > 1){ current--; showStep(current); }
   });
 
+  // Preselect step 1 from ?audience= (used by homepage "Who are we quoting?" cards)
+  (function(){
+    try{
+      var map = {group:"Group coverage", trucker:"Truckers", "1099":"1099 / self-employed", family:"Family / individual"};
+      var a = new URLSearchParams(window.location.search).get("audience");
+      if(a && map[a]){
+        var el = document.querySelector('.opt[data-name="audience"][data-value="'+map[a]+'"]');
+        if(el){ el.click(); setTimeout(function(){ var nb = document.getElementById("next"); if(nb) nb.click(); }, 0); }
+      }
+    }catch(e){}
+  })();
+
   function runLoading(){
     if(window.jadeSubmit) window.jadeSubmit("quote", data);
     form.style.display = "none";
